@@ -21,17 +21,23 @@ When "Custom" selected → show CharacterPicker
 
 Create `src/components/practice/CharacterPicker.tsx`:
 
+**Important:** The custom character selection from Practice mode is **shared** with the Glossary's "Custom" filter. When users select custom characters in Practice mode, those same characters will be shown when activating the "Custom" filter in the Glossary view. This provides a consistent experience across both views.
+
 Two modes:
-1. **Selection mode (default)**: Grid of characters (reuse CharacterGrid style)
-   - Click to toggle selection
-   - Selected = highlighted, unselected = dimmed
-   - Include same filters as Glossary
+1. **Selection mode (default)**: Grid of characters with selection behavior
+   - Use similar visual layout to CharacterGrid from Glossary, but create a separate component
+   - CharacterGrid has flip behavior; CharacterPicker has selection/toggle behavior
+   - Click to toggle selection (not flip)
+   - Selected = highlighted border/background, unselected = dimmed
+   - Include same filters as Glossary to aid selection
 
 2. **Expert mode**: Text input
    - Toggle switch to enable
-   - User types characters directly
-   - Validate: only allow valid Morse characters
-   - Show selected count
+   - User types characters directly into a text input field
+   - **Validation behavior**: Filter out invalid characters as user types (silent filtering)
+   - Only valid Morse characters (A-Z, 0-9, and . , ? / = + -) are accepted
+   - Invalid characters are ignored (not displayed in input)
+   - Show count of valid characters selected (e.g., "12 characters selected")
 
 ## 3.3 Exercise Configuration Panel
 

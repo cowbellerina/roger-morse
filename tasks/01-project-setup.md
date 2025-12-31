@@ -29,11 +29,48 @@ src/
 ## 1.2 Core Data & Types
 
 Create `src/types/index.ts`:
-- `MorseCharacter` - character with its dot/dash pattern
-- `TrainingSet` - named set of characters
-- `ExerciseSettings` - WPM, spacing, group size, etc.
-- `Exercise` - generated exercise with groups
-- `SpacingLevel` - Tight | Normal | Relaxed | Very Relaxed
+
+```typescript
+// Spacing levels for character and group spacing
+type SpacingLevel = 'Tight' | 'Normal' | 'Relaxed' | 'Very Relaxed';
+
+// Character with its Morse code pattern
+interface MorseCharacter {
+  character: string;
+  pattern: string; // e.g., '·−' for A
+}
+
+// Named training set
+interface TrainingSet {
+  id: string;
+  name: string;
+  characters: string[];
+}
+
+// Exercise settings
+interface ExerciseSettings {
+  wpm: number;
+  characterSpacing: SpacingLevel;
+  groupSpacing: SpacingLevel;
+  charactersPerGroup: number;
+  numberOfGroups: number;
+  prefix: string;
+  suffix: string;
+  selectedCharacters: string[];
+}
+
+// Generated exercise with groups
+interface Exercise {
+  groups: string[][];  // e.g., [['A','E','I'], ['O','U','A'], ...]
+  settings: ExerciseSettings;
+}
+
+// Playback position tracker
+interface Position {
+  groupIndex: number;  // 0-indexed
+  charIndex: number;   // 0-indexed within the group
+}
+```
 
 Create `src/lib/morse.ts`:
 - Morse code mapping for A-Z, 0-9, and punctuation (. , ? / = + -)
@@ -48,15 +85,48 @@ Create `src/lib/trainingSets.ts`:
 ## 1.3 Audio Engine
 
 Create `src/lib/audio.ts`:
-- Initialize Web Audio API context
+- Initialize Web Audio API context (lazy initialization on first user interaction)
 - Generate tone at 700 Hz (sine wave)
 - 5ms attack/release ramp to avoid clicks
+- Handle browser autoplay policies and initialization failures gracefully
 
 Functions needed:
-- `playDit(wpm)` - play a dit with correct duration
-- `playDah(wpm)` - play a dah (3× dit)
-- `playCharacter(char, wpm)` - play full character with intra-character gaps
-- `playSequence(chars, settings, onProgress?)` - play multiple characters with spacing
+
+```typescript
+// Initialize audio context (call on first user interaction)
+function initializeAudioContext(): Promise<void>
+
+// Play individual dit/dah
+function playDit(wpm: number): Promise<void>
+function playDah(wpm: number): Promise<void>
+
+// Play a single character with intra-character gaps
+function playCharacter(char: string, wpm: number): Promise<void>
+
+// Playback controller for stopping sequences
+interface PlaybackController {
+  stop: () => void;
+  promise: Promise<void>;
+}
+
+// Play a complete exercise sequence with prefix/suffix
+// - groups: the exercise groups to play
+// - settings: includes WPM, spacing, prefix, suffix
+// - onProgress: called for each character with its position
+function playSequence(
+  groups: string[][],
+  settings: ExerciseSettings,
+  onProgress?: (groupIndex: number, charIndex: number) => void
+): PlaybackController
+```
+
+**Important implementation notes:**
+- `playSequence` handles prefix/suffix internally based on settings
+- Prefix plays before groups, suffix plays after groups
+- Prefix/suffix do NOT trigger onProgress callbacks
+- Return PlaybackController to allow cancellation
+- All functions return Promises for async coordination
+- Handle Web Audio initialization failures with user-friendly errors
 
 Timing calculations:
 - Dit duration: `1200 / WPM` ms
@@ -94,6 +164,9 @@ Configure Tailwind (`tailwind.config.js`) with warm dark mode:
 - [ ] All training sets are defined with correct character groupings
 - [ ] Audio engine can play individual characters
 - [ ] Audio timing is correct (verify at 20 WPM for easy testing)
+- [ ] Audio context initializes on first user interaction (not on page load)
+- [ ] Audio initialization failures are handled gracefully with error messages
+- [ ] PlaybackController allows stopping sequences mid-playback
 
 ## Testing
 

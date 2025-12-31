@@ -7,9 +7,9 @@ Build the Alphabet Glossary - a reference grid for learning individual Morse cod
 ## 2.1 Character Grid
 
 Create `src/components/glossary/CharacterGrid.tsx`:
-- Responsive grid layout displaying all Morse characters
+- Flexible desktop grid layout displaying all Morse characters
 - Characters: A-Z, 0-9, punctuation (. , ? / = + -)
-- Desktop-optimized layout
+- Desktop-optimized layout (works at desktop widths 1024px - 1920px)
 
 ## 2.2 Character Card
 
@@ -25,8 +25,10 @@ Behavior:
 - Shows letter/number/symbol by default
 - Click/tap flips to show dot/dash pattern
 - Only letter OR pattern visible (never both)
-- Click/tap also triggers audio playback
+- Click/tap also triggers audio playback at **20 WPM** (fixed speed for learning, independent of practice settings)
 - When `disabled`: 30% opacity, no interaction (no flip, no audio)
+
+**Rationale for 20 WPM:** This slower speed is optimal for learning individual character patterns, regardless of the user's practice speed settings.
 
 ## 2.3 Filter Bar
 
@@ -35,6 +37,8 @@ Create `src/components/glossary/FilterBar.tsx`:
 Filter toggles (combinable):
 - **Basic**: Vowels, Consonants, Numbers, Punctuation
 - **Training sets**: Koch sets, Frequency sets, Simple pattern sets, Custom
+
+**Note:** The "Custom" filter displays the shared custom character selection from Practice mode (see Task 3). This provides a consistent experience across both views.
 
 Behavior:
 - Multiple filters can be active simultaneously

@@ -13,7 +13,7 @@ A browser-based Morse code training application for listening practice. Users li
 - **Framework:** React 18+ with TypeScript (strict mode)
 - **Build:** Vite
 - **Styling:** Tailwind CSS (warm dark theme, NOT orange accent)
-- **Testing:** Cypress (integration tests) + Vitest (unit tests)
+- **Testing:** Cypress + Testing Library (integration) + Vitest (unit)
 - **Audio:** Web Audio API (700 Hz sine wave)
 - **State:** React hooks + Context (no external state libraries)
 - **Persistence:** localStorage
@@ -52,10 +52,26 @@ src/
 
 ## Testing
 
-### Integration Tests (Cypress)
+### Integration Tests (Cypress + Testing Library)
+- Use `@testing-library/cypress` for queries
 - Test real user flows end-to-end
-- Use `data-testid` attributes for selectors
+- Prefer Testing Library queries (`findByRole`, `findByText`) over `data-testid`
+- Use `data-testid` only when semantic queries aren't practical
 - Files: `cypress/e2e/*.cy.ts`
+
+**data-testid naming convention:**
+- Use kebab-case (e.g., `practice-start-button`)
+- Be descriptive (e.g., `glossary-character-card-a` vs `card-1`)
+- Namespace by feature area:
+  - Practice mode: `practice-*`
+  - Glossary: `glossary-*`
+  - Common UI: `common-*`
+- Examples:
+  - `practice-start-button`
+  - `practice-wpm-slider`
+  - `glossary-character-card-a`
+  - `glossary-filter-vowels`
+  - `common-tab-practice`
 
 ### Unit Tests (Vitest)
 - Focus on **business logic** in `src/lib/`
@@ -111,7 +127,7 @@ Sets are cumulative: Koch 1 = K,M; Koch 2 = K,M,R,S; etc.
 ```bash
 npm run dev          # Start development server
 npm run build        # Production build
-npm run preview      # Preview production build
+npm run test         # Run unit tests
 npm run cypress:open # Open Cypress test runner
 npm run cypress:run  # Run Cypress tests headless
 ```
@@ -138,3 +154,6 @@ New tasks may be added over time as the project evolves.
 - Don't add mobile-specific layouts
 - Don't add keyboard shortcuts
 - Don't use orange as accent color
+- Don't write inline comments (code should be self-explanatory with TypeScript types)
+- Don't write JSDoc comment blocks
+- Only add comments for genuinely weird edge cases that can't be made obvious through code

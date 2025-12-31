@@ -32,26 +32,35 @@ Update `src/App.tsx`:
 
 ## 6.3 Theme Finalization
 
-Update `tailwind.config.js` with cohesive warm dark palette:
+Update `tailwind.config.js` with cohesive warm dark palette using the `extend` pattern to preserve default Tailwind colors:
 
 ```js
-colors: {
-  background: '#1c1917',    // warm dark (stone-950 area)
-  surface: '#292524',       // slightly lighter (stone-800 area)
-  border: '#44403c',        // subtle border (stone-700 area)
-  text: {
-    primary: '#fafaf9',     // warm white (stone-50)
-    secondary: '#a8a29e',   // muted (stone-400)
-    dimmed: '#78716c',      // very muted (stone-500)
-  },
-  accent: {
-    DEFAULT: '#14b8a6',     // teal-500 (or choose another non-orange)
-    hover: '#0d9488',       // teal-600
+module.exports = {
+  // ... other config
+  theme: {
+    extend: {
+      colors: {
+        background: '#1c1917',    // warm dark (stone-950 area)
+        surface: '#292524',       // slightly lighter (stone-800 area)
+        border: '#44403c',        // subtle border (stone-700 area)
+        text: {
+          primary: '#fafaf9',     // warm white (stone-50)
+          secondary: '#a8a29e',   // muted (stone-400)
+          dimmed: '#78716c',      // very muted (stone-500)
+        },
+        accent: {
+          DEFAULT: '#14b8a6',     // teal-500 (or choose another non-orange)
+          hover: '#0d9488',       // teal-600
+        }
+      }
+    }
   }
 }
 ```
 
-Adjust as needed for visual cohesion.
+**Note:** Using `extend` preserves default Tailwind colors (red, blue, etc.) which may be useful during development.
+
+Adjust colors as needed for visual cohesion.
 
 ## 6.4 Component Polish
 

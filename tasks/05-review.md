@@ -62,13 +62,15 @@ Update `src/components/practice/PracticeView.tsx`:
 
 State flow:
 ```
-idle → playing → complete (Review visible)
-                    ↓
-              [Replay] → playing → complete
-                    ↓
-           [Start New] → playing → complete
-                    ↓
-              [Back] → idle (Config visible)
+idle (Config visible)
+  ↓
+[Start] → playing
+  ↓
+complete (Review visible)
+  ↓
+  ├─ [Replay] → playing → complete
+  ├─ [Start New] → playing → complete
+  └─ [Back] → idle (Config visible, ReviewScreen hidden)
 ```
 
 ## 5.4 Layout

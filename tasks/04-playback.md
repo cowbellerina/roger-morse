@@ -6,13 +6,10 @@ Implement exercise generation and the playback engine. When Start is clicked, ge
 
 ## 4.1 Exercise Generation
 
-Add to `src/lib/exercise.ts` (or create new):
+Create `src/lib/exercise.ts`:
 
 ```typescript
-interface Exercise {
-  groups: string[][];  // e.g., [['A','E','I'], ['O','U','A'], ...]
-  settings: ExerciseSettings;
-}
+// Exercise and related types are defined in src/types/index.ts
 
 function generateExercise(
   characters: string[],
