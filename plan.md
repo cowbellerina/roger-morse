@@ -146,7 +146,7 @@ Filters dim/disable non-matching characters (don't hide them completely).
 ### Theme
 
 - Warm dark mode
-- Similar aesthetic to Claude Code but with a different accent color (not orange)
+- Similar aesthetic to Claude Code with muted gold accent color
 - Professional, minimal appearance
 - No unnecessary decorations or animations
 

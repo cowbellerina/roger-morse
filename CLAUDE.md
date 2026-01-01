@@ -10,9 +10,11 @@ A browser-based Morse code training application for listening practice. Users li
 
 ## Technology Stack
 
+- **Runtime:** Node.js 20+
+- **Package Manager:** npm
 - **Framework:** React 18+ with TypeScript (strict mode)
 - **Build:** Vite
-- **Styling:** Tailwind CSS (warm dark theme, NOT orange accent)
+- **Styling:** Tailwind CSS (warm dark theme with muted gold accent)
 - **Testing:** Cypress + Testing Library (integration) + Vitest (unit)
 - **Audio:** Web Audio API (700 Hz sine wave)
 - **State:** React hooks + Context (no external state libraries)
@@ -153,7 +155,7 @@ New tasks may be added over time as the project evolves.
 - Don't optimize prematurely
 - Don't add mobile-specific layouts
 - Don't add keyboard shortcuts
-- Don't use orange as accent color
+- Don't deviate from the muted gold accent color
 - Don't write inline comments (code should be self-explanatory with TypeScript types)
 - Don't write JSDoc comment blocks
 - Only add comments for genuinely weird edge cases that can't be made obvious through code
