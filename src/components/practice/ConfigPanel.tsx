@@ -68,7 +68,7 @@ function ConfigPanel({
           min="6"
           max="20"
           value={wpm}
-          onChange={(e) => onWpmChange(Number(e.target.value))}
+          onInput={(e) => onWpmChange(Number((e.target as HTMLInputElement).value))}
           disabled={disabled}
           data-testid="practice-wpm-slider"
           className="w-full h-2 bg-bg-tertiary rounded-lg appearance-none cursor-pointer accent-accent disabled:opacity-50 disabled:cursor-not-allowed"
@@ -125,7 +125,7 @@ function ConfigPanel({
           min="1"
           max="10"
           value={charactersPerGroup}
-          onChange={(e) => onCharactersPerGroupChange(Number(e.target.value))}
+          onInput={(e) => onCharactersPerGroupChange(Number((e.target as HTMLInputElement).value))}
           disabled={disabled}
           data-testid="practice-chars-per-group-slider"
           className="w-full h-2 bg-bg-tertiary rounded-lg appearance-none cursor-pointer accent-accent disabled:opacity-50 disabled:cursor-not-allowed"
@@ -142,7 +142,7 @@ function ConfigPanel({
           min="1"
           max="50"
           value={numberOfGroups}
-          onChange={(e) => onNumberOfGroupsChange(Number(e.target.value))}
+          onInput={(e) => onNumberOfGroupsChange(Number((e.target as HTMLInputElement).value))}
           disabled={disabled}
           data-testid="practice-num-groups-slider"
           className="w-full h-2 bg-bg-tertiary rounded-lg appearance-none cursor-pointer accent-accent disabled:opacity-50 disabled:cursor-not-allowed"

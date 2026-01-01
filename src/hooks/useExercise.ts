@@ -9,9 +9,11 @@ interface UseExerciseReturn {
   state: ExerciseState;
   exercise: Exercise | null;
   currentPosition: Position | null;
+  isReplayMode: boolean;
   start: () => void;
   replay: () => void;
   startNew: () => void;
+  back: () => void;
 }
 
 export function useExercise(
@@ -21,19 +23,18 @@ export function useExercise(
   const [state, setState] = useState<ExerciseState>('idle')
   const [exercise, setExercise] = useState<Exercise | null>(null)
   const [currentPosition, setCurrentPosition] = useState<Position | null>(null)
+  const [isReplayMode, setIsReplayMode] = useState<boolean>(false)
   const playbackControllerRef = useRef<PlaybackController | null>(null)
 
-  const start = async (): Promise<void> => {
+  const playExercise = async (exerciseToPlay: Exercise): Promise<void> => {
     await initializeAudioContext()
 
-    const newExercise = generateExercise(characters, settings)
-    setExercise(newExercise)
     setState('playing')
     setCurrentPosition({ groupIndex: 0, charIndex: 0 })
 
     const controller = playSequence(
-      newExercise.groups,
-      newExercise.settings,
+      exerciseToPlay.groups,
+      exerciseToPlay.settings,
       (groupIndex: number, charIndex: number) => {
         setCurrentPosition({ groupIndex, charIndex })
       }
@@ -51,20 +52,40 @@ export function useExercise(
     }
   }
 
-  const replay = (): void => {
-    // Stub for Task 5
+  const start = async (): Promise<void> => {
+    setIsReplayMode(false)
+    const newExercise = generateExercise(characters, settings)
+    setExercise(newExercise)
+    await playExercise(newExercise)
   }
 
-  const startNew = (): void => {
-    // Stub for Task 5
+  const replay = async (): Promise<void> => {
+    if (!exercise) return
+    setIsReplayMode(true)
+    await playExercise(exercise)
+  }
+
+  const startNew = async (): Promise<void> => {
+    setIsReplayMode(false)
+    const newExercise = generateExercise(characters, settings)
+    setExercise(newExercise)
+    await playExercise(newExercise)
+  }
+
+  const back = (): void => {
+    setState('idle')
+    setCurrentPosition(null)
+    setIsReplayMode(false)
   }
 
   return {
     state,
     exercise,
     currentPosition,
+    isReplayMode,
     start,
     replay,
     startNew,
+    back,
   }
 }

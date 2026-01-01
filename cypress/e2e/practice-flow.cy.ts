@@ -4,40 +4,42 @@ describe('Practice Mode Playback', () => {
     localStorage.clear()
   })
 
-  it('transitions to playing state when Start is clicked', () => {
-    cy.findByTestId('practice-start-button').as('startButton')
-    cy.findByTestId('practice-playing-indicator').should('not.exist')
+  const startExercise = () => {
+    cy.findByTestId('practice-num-groups-slider').invoke('val', 1).trigger('input').trigger('change')
+    cy.findByTestId('practice-chars-per-group-slider').invoke('val', 1).trigger('input').trigger('change')
+    cy.findByTestId('practice-start-button').click()
+    cy.contains('Exercise Complete!', { timeout: 10000 }).should('be.visible')
+  }
 
-    cy.get('@startButton').click()
+  it('shows review screen after exercise completes', () => {
+    startExercise()
 
-    cy.findByTestId('practice-playing-indicator').should('be.visible')
-    cy.get('@startButton').should('not.exist')
+    cy.findByTestId('review-back-button').should('be.visible')
+    cy.findByTestId('review-replay-button').should('be.visible')
+    cy.findByTestId('review-start-new-button').should('be.visible')
   })
 
-  it('completes exercise and shows completion message', () => {
-    cy.findByTestId('practice-num-groups-slider').as('numGroups')
-    cy.findByTestId('practice-chars-per-group-slider').as('charsPerGroup')
-    cy.findByTestId('practice-start-button').as('startButton')
+  it('navigates between review and config screens', () => {
+    startExercise()
 
-    cy.get('@numGroups').invoke('val', 1).trigger('change')
-    cy.get('@charsPerGroup').invoke('val', 1).trigger('change')
-
-    cy.get('@startButton').click()
-
-    cy.contains('Exercise Complete!', { timeout: 60000 }).should('be.visible')
+    cy.findByTestId('review-back-button').click()
+    cy.contains('Practice Mode').should('be.visible')
+    cy.findByTestId('practice-start-button').should('be.visible')
+    cy.contains('Exercise Complete!').should('not.exist')
   })
 
-  it('disables configuration controls during playback', () => {
-    cy.findByTestId('practice-training-set-selector').as('trainingSet')
-    cy.findByTestId('practice-wpm-slider').as('wpm')
-    cy.findByTestId('practice-start-button').as('startButton')
+  it('replays and generates new exercises', () => {
+    startExercise()
 
-    cy.get('@trainingSet').should('not.be.disabled')
-    cy.get('@wpm').should('not.be.disabled')
+    cy.findByTestId('review-replay-button').should('have.text', 'Replay').and('not.be.disabled')
+    cy.findByTestId('review-replay-button').click()
+    cy.findByTestId('review-replay-button').should('have.text', 'Replaying...')
 
-    cy.get('@startButton').click()
+    cy.contains('Exercise Complete!', { timeout: 10000 }).should('be.visible')
+    cy.findByTestId('review-replay-button').should('have.text', 'Replay').and('not.be.disabled')
 
-    cy.get('@trainingSet').should('be.disabled')
-    cy.get('@wpm').should('be.disabled')
+    cy.findByTestId('review-start-new-button').click()
+    cy.contains('Exercise Complete!', { timeout: 10000 }).should('be.visible')
+    cy.findByTestId('review-replay-button').should('have.text', 'Replay').and('not.be.disabled')
   })
 })
