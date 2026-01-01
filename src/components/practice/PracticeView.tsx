@@ -1,7 +1,9 @@
 import { useSettings } from '../../hooks/useSettings'
+import { useExercise } from '../../hooks/useExercise'
 import { getTrainingSetById } from '../../lib/trainingSets'
 import TrainingSetSelector from './TrainingSetSelector'
 import ConfigPanel from './ConfigPanel'
+import PlaybackControls from './PlaybackControls'
 
 function PracticeView() {
   const {
@@ -17,64 +19,61 @@ function PracticeView() {
   } = useSettings()
 
   const selectedSet = getTrainingSetById(settings.trainingSetId)
-  const hasCharacters = (selectedSet?.characters.length ?? 0) > 0
+  const characters = selectedSet?.characters ?? []
+  const hasCharacters = characters.length > 0
 
-  const handleStart = (): void => {
-    console.log('Exercise Configuration:', {
-      trainingSet: selectedSet?.name,
-      characters: selectedSet?.characters,
-      settings,
-    })
-  }
+  const { state, start } = useExercise(characters, settings)
+
+  const isPlaybackActive = state === 'playing'
 
   return (
     <div className="min-h-screen flex flex-col">
       <div className="flex-1 p-8 pb-24">
         <h1 className="text-3xl font-bold mb-6">Practice Mode</h1>
 
-        <div className="max-w-2xl space-y-8">
-          <TrainingSetSelector
-            selectedSetId={settings.trainingSetId}
-            onSelect={updateTrainingSet}
-          />
+        {state === 'complete' ? (
+          <div className="max-w-2xl mx-auto text-center py-16">
+            <h2 className="text-2xl font-bold text-text-primary mb-4">
+              Exercise Complete!
+            </h2>
+            <p className="text-text-secondary">
+              Review screen will be implemented in Task 5
+            </p>
+          </div>
+        ) : (
+          <div className="max-w-2xl space-y-8">
+            <TrainingSetSelector
+              selectedSetId={settings.trainingSetId}
+              disabled={isPlaybackActive}
+              onSelect={updateTrainingSet}
+            />
 
-          <ConfigPanel
-            wpm={settings.wpm}
-            characterSpacing={settings.characterSpacing}
-            groupSpacing={settings.groupSpacing}
-            charactersPerGroup={settings.charactersPerGroup}
-            numberOfGroups={settings.numberOfGroups}
-            prefix={settings.prefix}
-            suffix={settings.suffix}
-            onWpmChange={updateWpm}
-            onCharacterSpacingChange={updateCharacterSpacing}
-            onGroupSpacingChange={updateGroupSpacing}
-            onCharactersPerGroupChange={updateCharactersPerGroup}
-            onNumberOfGroupsChange={updateNumberOfGroups}
-            onPrefixChange={updatePrefix}
-            onSuffixChange={updateSuffix}
-          />
-        </div>
+            <ConfigPanel
+              wpm={settings.wpm}
+              characterSpacing={settings.characterSpacing}
+              groupSpacing={settings.groupSpacing}
+              charactersPerGroup={settings.charactersPerGroup}
+              numberOfGroups={settings.numberOfGroups}
+              prefix={settings.prefix}
+              suffix={settings.suffix}
+              disabled={isPlaybackActive}
+              onWpmChange={updateWpm}
+              onCharacterSpacingChange={updateCharacterSpacing}
+              onGroupSpacingChange={updateGroupSpacing}
+              onCharactersPerGroupChange={updateCharactersPerGroup}
+              onNumberOfGroupsChange={updateNumberOfGroups}
+              onPrefixChange={updatePrefix}
+              onSuffixChange={updateSuffix}
+            />
+          </div>
+        )}
       </div>
 
-      <div className="fixed bottom-0 left-0 right-0 bg-bg-secondary border-t border-border p-4">
-        <div className="max-w-2xl mx-auto px-4">
-          <button
-            onClick={handleStart}
-            disabled={!hasCharacters}
-            data-testid="practice-start-button"
-            className={`
-              w-full py-3 px-6 rounded-md font-semibold transition-colors
-              ${hasCharacters
-                ? 'bg-accent hover:bg-accent-hover text-bg-primary cursor-pointer'
-                : 'bg-bg-tertiary text-text-tertiary cursor-not-allowed'
-              }
-            `}
-          >
-            Start Exercise
-          </button>
-        </div>
-      </div>
+      <PlaybackControls
+        state={state}
+        onStart={start}
+        hasCharacters={hasCharacters}
+      />
     </div>
   )
 }

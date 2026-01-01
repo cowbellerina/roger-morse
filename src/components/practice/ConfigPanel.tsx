@@ -9,6 +9,7 @@ interface ConfigPanelProps {
   numberOfGroups: number;
   prefix: string;
   suffix: string;
+  disabled?: boolean;
   onWpmChange: (wpm: number) => void;
   onCharacterSpacingChange: (spacing: SpacingLevel) => void;
   onGroupSpacingChange: (spacing: SpacingLevel) => void;
@@ -36,6 +37,7 @@ function ConfigPanel({
   numberOfGroups,
   prefix,
   suffix,
+  disabled = false,
   onWpmChange,
   onCharacterSpacingChange,
   onGroupSpacingChange,
@@ -67,8 +69,9 @@ function ConfigPanel({
           max="100"
           value={wpm}
           onChange={(e) => onWpmChange(Number(e.target.value))}
+          disabled={disabled}
           data-testid="practice-wpm-slider"
-          className="w-full h-2 bg-bg-tertiary rounded-lg appearance-none cursor-pointer accent-accent"
+          className="w-full h-2 bg-bg-tertiary rounded-lg appearance-none cursor-pointer accent-accent disabled:opacity-50 disabled:cursor-not-allowed"
         />
       </div>
 
@@ -80,8 +83,9 @@ function ConfigPanel({
           id="character-spacing"
           value={characterSpacing}
           onChange={(e) => onCharacterSpacingChange(e.target.value as SpacingLevel)}
+          disabled={disabled}
           data-testid="practice-character-spacing"
-          className="w-full px-3 py-2 bg-bg-secondary border border-border rounded-md text-text-primary focus:outline-none focus:ring-2 focus:ring-accent"
+          className="w-full px-3 py-2 bg-bg-secondary border border-border rounded-md text-text-primary focus:outline-none focus:ring-2 focus:ring-accent disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {SPACING_OPTIONS.map((option) => (
             <option key={option} value={option}>
@@ -99,8 +103,9 @@ function ConfigPanel({
           id="group-spacing"
           value={groupSpacing}
           onChange={(e) => onGroupSpacingChange(e.target.value as SpacingLevel)}
+          disabled={disabled}
           data-testid="practice-group-spacing"
-          className="w-full px-3 py-2 bg-bg-secondary border border-border rounded-md text-text-primary focus:outline-none focus:ring-2 focus:ring-accent"
+          className="w-full px-3 py-2 bg-bg-secondary border border-border rounded-md text-text-primary focus:outline-none focus:ring-2 focus:ring-accent disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {SPACING_OPTIONS.map((option) => (
             <option key={option} value={option}>
@@ -121,8 +126,9 @@ function ConfigPanel({
           max="10"
           value={charactersPerGroup}
           onChange={(e) => onCharactersPerGroupChange(Number(e.target.value))}
+          disabled={disabled}
           data-testid="practice-chars-per-group-slider"
-          className="w-full h-2 bg-bg-tertiary rounded-lg appearance-none cursor-pointer accent-accent"
+          className="w-full h-2 bg-bg-tertiary rounded-lg appearance-none cursor-pointer accent-accent disabled:opacity-50 disabled:cursor-not-allowed"
         />
       </div>
 
@@ -137,8 +143,9 @@ function ConfigPanel({
           max="50"
           value={numberOfGroups}
           onChange={(e) => onNumberOfGroupsChange(Number(e.target.value))}
+          disabled={disabled}
           data-testid="practice-num-groups-slider"
-          className="w-full h-2 bg-bg-tertiary rounded-lg appearance-none cursor-pointer accent-accent"
+          className="w-full h-2 bg-bg-tertiary rounded-lg appearance-none cursor-pointer accent-accent disabled:opacity-50 disabled:cursor-not-allowed"
         />
       </div>
 
@@ -152,8 +159,9 @@ function ConfigPanel({
           value={prefix}
           onChange={(e) => handlePrefixChange(e.target.value)}
           placeholder="e.g. ==="
+          disabled={disabled}
           data-testid="practice-prefix-input"
-          className="w-full px-3 py-2 bg-bg-secondary border border-border rounded-md text-text-primary placeholder-text-tertiary focus:outline-none focus:ring-2 focus:ring-accent"
+          className="w-full px-3 py-2 bg-bg-secondary border border-border rounded-md text-text-primary placeholder-text-tertiary focus:outline-none focus:ring-2 focus:ring-accent disabled:opacity-50 disabled:cursor-not-allowed"
         />
       </div>
 
@@ -167,8 +175,9 @@ function ConfigPanel({
           value={suffix}
           onChange={(e) => handleSuffixChange(e.target.value)}
           placeholder="e.g. +"
+          disabled={disabled}
           data-testid="practice-suffix-input"
-          className="w-full px-3 py-2 bg-bg-secondary border border-border rounded-md text-text-primary placeholder-text-tertiary focus:outline-none focus:ring-2 focus:ring-accent"
+          className="w-full px-3 py-2 bg-bg-secondary border border-border rounded-md text-text-primary placeholder-text-tertiary focus:outline-none focus:ring-2 focus:ring-accent disabled:opacity-50 disabled:cursor-not-allowed"
         />
       </div>
     </div>
