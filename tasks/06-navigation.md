@@ -2,7 +2,16 @@
 
 ## Overview
 
-Implement tab navigation between Practice and Glossary views. Finalize the theme and polish all components for a professional appearance.
+Implement tab navigation between Practice and Glossary views. Polish all components for a professional appearance using the existing warm color scheme.
+
+## Design Decisions
+
+- Tab state is NOT persisted to localStorage (always defaults to Practice on reload)
+- View state (settings, filters) maintained while switching tabs if feasible, but can be simplified if complex
+- No app title/header needed (just tabs)
+- Layout width: Use best judgment for CSS classes (max-w-4xl is a suggestion, not requirement)
+- No separate Button component needed at this stage
+- Keep existing warm color scheme defined in `src/index.css`
 
 ## 6.1 Tab Navigation
 
@@ -30,47 +39,36 @@ Update `src/App.tsx`:
 </div>
 ```
 
-## 6.3 Theme Finalization
+## 6.3 Theme Review
 
-Update `tailwind.config.js` with cohesive warm dark palette using the `extend` pattern to preserve default Tailwind colors:
+The existing warm color scheme in `src/index.css` uses Tailwind v4's `@theme` directive:
 
-```js
-module.exports = {
-  // ... other config
-  theme: {
-    extend: {
-      colors: {
-        background: '#1c1917',    // warm dark (stone-950 area)
-        surface: '#292524',       // slightly lighter (stone-800 area)
-        border: '#44403c',        // subtle border (stone-700 area)
-        text: {
-          primary: '#fafaf9',     // warm white (stone-50)
-          secondary: '#a8a29e',   // muted (stone-400)
-          dimmed: '#78716c',      // very muted (stone-500)
-        },
-        accent: {
-          DEFAULT: '#14b8a6',     // teal-500 (or choose another non-orange)
-          hover: '#0d9488',       // teal-600
-        }
-      }
-    }
-  }
+```css
+@theme {
+  --color-bg-primary: #1c1917;      /* warm dark background */
+  --color-bg-secondary: #292524;    /* slightly lighter surface */
+  --color-bg-tertiary: #44403c;     /* tertiary surface */
+  --color-text-primary: #fafaf9;    /* warm white text */
+  --color-text-secondary: #e7e5e4;  /* muted text */
+  --color-text-tertiary: #d6d3d1;   /* very muted text */
+  --color-accent: #ca8a04;          /* warm gold accent */
+  --color-accent-hover: #eab308;    /* lighter on hover */
+  --color-accent-active: #a16207;   /* darker when active */
+  --color-border: #57534e;          /* subtle borders */
 }
 ```
 
-**Note:** Using `extend` preserves default Tailwind colors (red, blue, etc.) which may be useful during development.
-
-Adjust colors as needed for visual cohesion.
+**No changes needed** - this color scheme is already cohesive and professional. Use these existing color classes throughout all components.
 
 ## 6.4 Component Polish
 
 Review all components for consistency:
 
-**Buttons (`src/components/common/Button.tsx` if needed):**
-- Primary variant (accent color)
-- Secondary variant (subtle/ghost)
-- Consistent padding, border-radius
+**Buttons:**
+- Use existing accent color for primary actions
+- Consistent padding and border-radius throughout
 - Clear hover/focus/active states
+- Use `bg-accent`, `hover:bg-accent-hover`, `active:bg-accent-active` classes
 
 **Inputs & Sliders:**
 - Dark theme compatible
@@ -101,30 +99,30 @@ Review all components for consistency:
 
 ## 6.6 Global Styles
 
-Update `src/index.css`:
-- Apply background color to body
-- Set default text color
-- Any global resets needed
+`src/index.css` already has appropriate global styles:
+- Background color applied to body (`--color-bg-primary`)
+- Default text color set (`--color-text-primary`)
+- System font stack configured
+- Border color default set
+
+**No changes needed** unless additional global styles are discovered during implementation.
 
 ## Files to Create/Modify
 
 **Create:**
 - `src/components/common/Tabs.tsx`
-- `src/components/common/Button.tsx` (if needed)
+- `cypress/e2e/navigation.cy.ts`
 
 **Modify:**
 - `src/App.tsx` - tab navigation
-- `tailwind.config.js` - color palette
-- `src/index.css` - global styles
-- Various components - style refinements
+- Various components - style polish and consistency refinements
 
 ## Acceptance Criteria
 
-- [ ] Two tabs visible at top of app
+- [ ] Two tabs visible at top of app (Practice selected by default)
 - [ ] Clicking tabs switches views
 - [ ] Active tab visually distinct
-- [ ] All colors follow warm dark theme
-- [ ] Accent color is NOT orange
+- [ ] All colors use existing warm dark theme
 - [ ] All interactive elements have hover/focus states
 - [ ] Typography consistent throughout
 - [ ] Spacing comfortable and consistent
@@ -132,7 +130,7 @@ Update `src/index.css`:
 - [ ] No visual clutter
 - [ ] Works well at 1024px - 1920px widths
 - [ ] App builds without errors
-- [ ] Integration tests pass
+- [ ] All integration tests pass (existing + new navigation tests)
 
 ## Testing
 
