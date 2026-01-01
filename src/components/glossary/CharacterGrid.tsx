@@ -19,7 +19,7 @@ function CharacterGrid({ disabledCharacters }: CharacterGridProps) {
   };
 
   return (
-    <div className="grid grid-cols-8 gap-4">
+    <div className="grid grid-cols-8 gap-4" data-testid="glossary-grid">
       {ALL_CHARACTERS.map((char) => (
         <CharacterCard
           key={char}

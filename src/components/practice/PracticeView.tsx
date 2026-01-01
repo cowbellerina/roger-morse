@@ -43,11 +43,10 @@ function PracticeView() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <div className="flex-1 p-8 pb-24">
-        <h1 className="text-3xl font-bold mb-6">Practice Mode</h1>
+    <div className="flex flex-col pb-24">
+      <h1 className="text-3xl font-bold mb-6 text-text-primary">Practice Mode</h1>
 
-        <div className="max-w-2xl space-y-8">
+      <div className="max-w-2xl space-y-8">
           <TrainingSetSelector
             selectedSetId={settings.trainingSetId}
             disabled={isPlaybackActive}
@@ -71,7 +70,6 @@ function PracticeView() {
             onPrefixChange={updatePrefix}
             onSuffixChange={updateSuffix}
           />
-        </div>
       </div>
 
       <PlaybackControls

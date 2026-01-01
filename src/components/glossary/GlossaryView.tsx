@@ -44,8 +44,8 @@ function GlossaryView() {
   }, [activeFilters]);
 
   return (
-    <div className="min-h-screen p-8">
-      <h1 className="text-3xl font-bold mb-6">Morse Code Glossary</h1>
+    <div>
+      <h1 className="text-3xl font-bold mb-6 text-text-primary">Morse Code Glossary</h1>
 
       <div className="mb-8">
         <FilterBar

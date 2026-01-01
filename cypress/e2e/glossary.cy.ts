@@ -1,6 +1,7 @@
 describe('Alphabet Glossary', () => {
   beforeEach(() => {
     cy.visit('/')
+    cy.findByTestId('tab-glossary').click()
   })
 
   it('flips card to show pattern and back to letter', () => {

@@ -34,13 +34,12 @@ function ReviewScreen({
   }
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <div className="flex-1 p-8 pb-24">
-        <h2 className="text-2xl font-bold text-text-primary mb-8 text-center">
-          Exercise Complete!
-        </h2>
+    <div className="flex flex-col pb-24">
+      <h2 className="text-2xl font-bold text-text-primary mb-8 text-center">
+        Exercise Complete!
+      </h2>
 
-        <div className="max-w-4xl mx-auto">
+      <div className="max-w-4xl mx-auto">
           <div className="bg-bg-secondary border border-border rounded-lg p-8">
             <div className="font-mono text-2xl text-text-primary leading-relaxed text-center">
               {exercise.groups.map((group, groupIdx) => (
@@ -61,7 +60,6 @@ function ReviewScreen({
               ))}
             </div>
           </div>
-        </div>
       </div>
 
       <div className="fixed bottom-0 left-0 right-0 bg-bg-secondary border-t border-border p-4">
