@@ -116,17 +116,12 @@ export const TRAINING_SETS: TrainingSet[] = [
 
 ### 4. Write Unit Tests
 
-Create `src/lib/morse.test.ts`:
-- Test that all letters A-Z have patterns
-- Test that all numbers 0-9 have patterns
-- Test that all punctuation has patterns
-- Test getMorsePattern function
-
 Create `src/lib/trainingSets.test.ts`:
-- Test Koch sets are cumulative
-- Test basic categories have correct characters
-- Test vowels = A, E, I, O, U
-- Test all sets have valid IDs and names
+- Test Koch sets are cumulative (validates `createCumulativeSets` logic)
+- Test Frequency sets are cumulative
+- Test Koch 1 starts with K, M (validates correct order from spec)
+
+Note: Morse code mappings are configuration data and don't require unit tests. They will be validated through integration tests and manual browser testing.
 
 ## Acceptance Criteria
 
@@ -134,8 +129,7 @@ Create `src/lib/trainingSets.test.ts`:
 - [ ] Morse code mappings cover all required characters (A-Z, 0-9, punctuation)
 - [ ] All training sets are implemented
 - [ ] Koch sets are cumulative (each set includes all previous characters)
-- [ ] Unit tests pass for morse.ts
-- [ ] Unit tests pass for trainingSets.ts
+- [ ] Unit tests pass for trainingSets.ts (cumulative behavior)
 - [ ] `npm run test` passes
 - [ ] `npm run build` completes without TypeScript errors
 

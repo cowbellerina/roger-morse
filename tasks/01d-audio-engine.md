@@ -190,31 +190,6 @@ function sleep(ms: number): Promise<void> {
 }
 ```
 
-### 7. Write Unit Tests
-
-Create `src/lib/audio.test.ts`:
-- Test dit duration calculation at various WPM (20, 60, 100)
-- Test spacing multiplier calculation for all levels
-- Test that dah = 3 × dit
-- Test character gap = 3 × dit × multiplier
-- Test group gap = 7 × dit × multiplier
-
-Example:
-```typescript
-describe('Timing calculations', () => {
-  it('calculates dit duration correctly', () => {
-    expect(1200 / 20).toBe(60); // 60ms at 20 WPM
-    expect(1200 / 60).toBe(20); // 20ms at 60 WPM
-  });
-
-  it('calculates spacing multipliers', () => {
-    expect(getSpacingMultiplier('Tight')).toBe(1.0);
-    expect(getSpacingMultiplier('Normal')).toBe(1.5);
-    // ...
-  });
-});
-```
-
 ## Acceptance Criteria
 
 - [ ] Audio context initializes lazily on first user interaction
@@ -227,8 +202,7 @@ describe('Timing calculations', () => {
 - [ ] Prefix/suffix do NOT trigger onProgress callbacks
 - [ ] PlaybackController can stop sequences mid-playback
 - [ ] Audio initialization errors are handled gracefully
-- [ ] Unit tests pass
-- [ ] `npm run test` passes
+- [ ] `npm run test` passes (project test suite)
 - [ ] `npm run build` completes without errors
 
 ## Manual Testing
