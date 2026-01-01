@@ -1,7 +1,7 @@
-import GlossaryView from './components/glossary/GlossaryView'
+import PracticeView from './components/practice/PracticeView'
 
 function App() {
-  return <GlossaryView />
+  return <PracticeView />
 }
 
 export default App
