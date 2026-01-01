@@ -11,6 +11,13 @@
   --color-accent-hover: #eab308;
   --color-accent-active: #a16207;
   --color-border: #57534e;
+
+  --animate-fade-in: fade-in 200ms ease-in;
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
 }
 
 body {

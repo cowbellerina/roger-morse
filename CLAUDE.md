@@ -142,8 +142,12 @@ Tasks are in `tasks/` directory. Complete them sequentially:
 2. Implement according to requirements
 3. Verify acceptance criteria
 4. Run `npm run build` to ensure no errors
-5. Test manually in browser
-6. Move to next task
+5. **Run all tests and verify they pass:**
+   - Run `npm run test` (unit tests)
+   - If the task includes Cypress tests, start dev server and run `npm run cypress:run`
+   - **CRITICAL:** Do NOT mark a task as complete without verifying integration tests pass
+6. Test manually in browser
+7. Move to next task
 
 New tasks may be added over time as the project evolves.
 
