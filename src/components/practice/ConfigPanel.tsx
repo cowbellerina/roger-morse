@@ -65,8 +65,8 @@ function ConfigPanel({
         <input
           type="range"
           id="wpm"
-          min="10"
-          max="100"
+          min="6"
+          max="20"
           value={wpm}
           onChange={(e) => onWpmChange(Number(e.target.value))}
           disabled={disabled}

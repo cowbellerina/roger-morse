@@ -30,11 +30,11 @@ Behavior:
 - Shows letter/number/symbol by default
 - Click/tap flips to show dot/dash pattern
 - Only letter OR pattern visible (never both)
-- Click/tap also triggers audio playback at **20 WPM** (fixed speed for learning, independent of practice settings)
+- Click/tap also triggers audio playback at **12 WPM** (fixed speed for learning, independent of practice settings)
 - First click initializes AudioContext silently (no error UI if initialization fails)
 - When `disabled`: 30% opacity, no interaction (no flip, no audio)
 
-**Rationale for 20 WPM:** This slower speed is optimal for learning individual character patterns, regardless of the user's practice speed settings.
+**Rationale for 12 WPM:** This slower speed is optimal for learning individual character patterns, regardless of the user's practice speed settings.
 
 ## 2.3 Filter Bar
 
@@ -76,7 +76,7 @@ Modify `src/App.tsx`:
 - [ ] Grid displays in 8-column layout
 - [ ] Clicking a card flips it to show dot/dash pattern
 - [ ] Clicking again flips back to letter
-- [ ] Clicking plays the Morse audio for that character at 20 WPM
+- [ ] Clicking plays the Morse audio for that character at 12 WPM
 - [ ] AudioContext initializes silently on first click
 - [ ] Checkbox-style filter toggles work (Vowels, Consonants, Numbers, Punctuation)
 - [ ] Training set filter toggles work

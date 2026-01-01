@@ -12,7 +12,7 @@ function CharacterGrid({ disabledCharacters }: CharacterGridProps) {
   const handlePlay = async (character: string): Promise<void> => {
     try {
       await initializeAudioContext();
-      await playCharacter(character, 20);
+      await playCharacter(character, 12);
     } catch (error) {
       // Silent fail - no error UI
     }

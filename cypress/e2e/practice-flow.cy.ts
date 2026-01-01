@@ -24,7 +24,7 @@ describe('Practice Mode Playback', () => {
 
     cy.get('@startButton').click()
 
-    cy.contains('Exercise Complete!', { timeout: 30000 }).should('be.visible')
+    cy.contains('Exercise Complete!', { timeout: 60000 }).should('be.visible')
   })
 
   it('disables configuration controls during playback', () => {

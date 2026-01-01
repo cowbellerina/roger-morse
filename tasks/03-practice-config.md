@@ -28,7 +28,7 @@ Create `src/components/practice/ConfigPanel.tsx`:
 
 | Setting | Input Type | Range | Default |
 |---------|-----------|-------|---------|
-| Character speed | Slider | 10-100 WPM | 60 |
+| Character speed | Slider | 6-20 WPM | 12 |
 | Character spacing | Dropdown | Tight/Normal/Relaxed/Very Relaxed | Normal |
 | Group spacing | Dropdown | Tight/Normal/Relaxed/Very Relaxed | Normal |
 | Characters per group | Slider | 1-10 | 5 |

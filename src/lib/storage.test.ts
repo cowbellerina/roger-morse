@@ -15,7 +15,7 @@ describe('Settings storage', () => {
   it('saves and loads settings successfully (round-trip)', () => {
     const settings: StoredSettings = {
       trainingSetId: 'koch-2',
-      wpm: 80,
+      wpm: 15,
       characterSpacing: 'Relaxed',
       groupSpacing: 'Tight',
       charactersPerGroup: 7,
@@ -43,6 +43,6 @@ describe('Settings storage', () => {
     const loaded = loadSettings()
 
     expect(loaded.trainingSetId).toBe('basic-vowels')
-    expect(loaded.wpm).toBe(60)
+    expect(loaded.wpm).toBe(12)
   })
 })

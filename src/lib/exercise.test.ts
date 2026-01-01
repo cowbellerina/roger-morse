@@ -4,7 +4,7 @@ import { ExerciseSettings } from '../types'
 
 describe('Exercise generation', () => {
   const baseSettings: ExerciseSettings = {
-    wpm: 60,
+    wpm: 12,
     characterSpacing: 'Normal',
     groupSpacing: 'Normal',
     charactersPerGroup: 5,

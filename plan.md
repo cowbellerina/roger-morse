@@ -52,7 +52,7 @@ All settings are displayed directly on the listening mode screen.
 
 | Setting | Range | Default | Description |
 |---------|-------|---------|-------------|
-| Character speed | 10-100 WPM | 60 WPM | How fast individual characters are played |
+| Character speed | 6-20 WPM | 12 WPM | How fast individual characters are played |
 | Character spacing | Tight / Normal / Relaxed / Very Relaxed | Normal | Pause between characters within a group |
 | Group spacing | Tight / Normal / Relaxed / Very Relaxed | Normal | Pause between groups |
 | Characters per group | 1-10 | 5 | How many characters in each group |

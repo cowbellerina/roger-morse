@@ -125,7 +125,7 @@ Add to `cypress/e2e/practice-flow.cy.ts`:
 
 ### Manual Verification
 
-At slow speed (20 WPM):
+At slow speed (12 WPM):
 1. Set 2 groups, 3 characters each
 2. Select "Vowels" training set
 3. Set prefix "=" and suffix "+"

@@ -8,7 +8,7 @@ export interface StoredSettings extends ExerciseSettings {
 
 export const DEFAULT_SETTINGS: StoredSettings = {
   trainingSetId: 'basic-vowels',
-  wpm: 60,
+  wpm: 12,
   characterSpacing: 'Normal',
   groupSpacing: 'Normal',
   charactersPerGroup: 5,
