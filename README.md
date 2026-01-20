@@ -22,8 +22,8 @@ Interactive reference for all Morse code characters:
 - Filterable by training sets
 - Flip cards to reveal patterns
 
-| Practice | Glossary |
-|:-------:||:--------:|
+|                 Practice                 |                 Glossary                 |
+|:----------------------------------------:|:----------------------------------------:|
 | ![Practice](screenshots/01-practice.png) | ![Glossary](screenshots/02-glossary.png) |
 
 ## Installation
