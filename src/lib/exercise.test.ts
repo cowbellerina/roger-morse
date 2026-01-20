@@ -12,6 +12,7 @@ describe('Exercise generation', () => {
     prefix: '',
     suffix: '',
     selectedCharacters: [],
+    showExerciseDuringPlayback: false,
   }
 
   it('generates correct number of groups', () => {

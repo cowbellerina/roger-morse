@@ -16,6 +16,7 @@ export const DEFAULT_SETTINGS: StoredSettings = {
   prefix: '',
   suffix: '',
   selectedCharacters: [],
+  showExerciseDuringPlayback: false,
 }
 
 export function saveSettings(settings: StoredSettings): void {
@@ -33,7 +34,11 @@ export function loadSettings(): StoredSettings {
       return { ...DEFAULT_SETTINGS }
     }
 
-    return JSON.parse(stored)
+    const parsed = JSON.parse(stored)
+    return {
+      ...DEFAULT_SETTINGS,
+      ...parsed,
+    }
   } catch (error) {
     return { ...DEFAULT_SETTINGS }
   }

@@ -20,6 +20,7 @@ export interface ExerciseSettings {
   prefix: string;
   suffix: string;
   selectedCharacters: string[];
+  showExerciseDuringPlayback: boolean;
 }
 
 export interface Exercise {

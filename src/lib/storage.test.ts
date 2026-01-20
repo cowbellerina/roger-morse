@@ -23,6 +23,7 @@ describe('Settings storage', () => {
       prefix: 'ABC',
       suffix: '+',
       selectedCharacters: [],
+      showExerciseDuringPlayback: true,
     }
 
     saveSettings(settings)

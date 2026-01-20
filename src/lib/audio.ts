@@ -95,6 +95,9 @@ export async function playCharacter(char: string, wpm: number): Promise<void> {
 
 export interface PlaybackController {
   stop: () => void;
+  pause: () => void;
+  resume: () => void;
+  isPaused: () => boolean;
   promise: Promise<void>;
 }
 
@@ -104,6 +107,14 @@ export function playSequence(
   onProgress?: (groupIndex: number, charIndex: number) => void
 ): PlaybackController {
   let shouldStop = false;
+  let isPausedRef = false;
+
+  const checkPause = async (): Promise<void> => {
+    while (isPausedRef) {
+      await sleep(50);
+      if (shouldStop) return;
+    }
+  };
 
   const promise = (async () => {
     if (!audioContext) {
@@ -117,6 +128,7 @@ export function playSequence(
     if (settings.prefix) {
       for (const char of settings.prefix) {
         if (shouldStop) return;
+        await checkPause();
         await playCharacter(char, settings.wpm);
         await sleep(charGap);
       }
@@ -125,10 +137,12 @@ export function playSequence(
 
     for (let g = 0; g < groups.length; g++) {
       if (shouldStop) return;
+      await checkPause();
 
       const group = groups[g];
       for (let c = 0; c < group.length; c++) {
         if (shouldStop) return;
+        await checkPause();
 
         onProgress?.(g, c);
 
@@ -141,6 +155,7 @@ export function playSequence(
 
       if (g < groups.length - 1) {
         await sleep(groupGap);
+        await checkPause();
       }
     }
 
@@ -148,6 +163,7 @@ export function playSequence(
       await sleep(groupGap);
       for (const char of settings.suffix) {
         if (shouldStop) return;
+        await checkPause();
         await playCharacter(char, settings.wpm);
         await sleep(charGap);
       }
@@ -156,6 +172,9 @@ export function playSequence(
 
   return {
     stop: () => { shouldStop = true; },
+    pause: () => { isPausedRef = true; },
+    resume: () => { isPausedRef = false; },
+    isPaused: () => isPausedRef,
     promise,
   };
 }

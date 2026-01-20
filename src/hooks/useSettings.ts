@@ -12,6 +12,7 @@ interface UseSettingsReturn {
   updateNumberOfGroups: (count: number) => void;
   updatePrefix: (prefix: string) => void;
   updateSuffix: (suffix: string) => void;
+  updateShowExerciseDuringPlayback: (show: boolean) => void;
 }
 
 export function useSettings(): UseSettingsReturn {
@@ -53,6 +54,10 @@ export function useSettings(): UseSettingsReturn {
     setSettings(prev => ({ ...prev, suffix }))
   }
 
+  const updateShowExerciseDuringPlayback = (showExerciseDuringPlayback: boolean): void => {
+    setSettings(prev => ({ ...prev, showExerciseDuringPlayback }))
+  }
+
   return {
     settings,
     updateTrainingSet,
@@ -63,5 +68,6 @@ export function useSettings(): UseSettingsReturn {
     updateNumberOfGroups,
     updatePrefix,
     updateSuffix,
+    updateShowExerciseDuringPlayback,
   }
 }

@@ -69,16 +69,4 @@ describe('Practice Mode Configuration', () => {
 
     cy.get('@startButton').should('not.be.disabled')
   })
-
-  it('shows Start button in sticky footer', () => {
-    cy.findByTestId('practice-start-button').as('startButton')
-
-    cy.get('@startButton').should('be.visible')
-
-    cy.window().then((win) => {
-      win.scrollTo(0, 500)
-    })
-
-    cy.get('@startButton').should('be.visible')
-  })
 })

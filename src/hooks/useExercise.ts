@@ -10,10 +10,12 @@ interface UseExerciseReturn {
   exercise: Exercise | null;
   currentPosition: Position | null;
   isReplayMode: boolean;
+  isPaused: boolean;
   start: () => void;
   replay: () => void;
   startNew: () => void;
   back: () => void;
+  togglePause: () => void;
 }
 
 export function useExercise(
@@ -24,6 +26,7 @@ export function useExercise(
   const [exercise, setExercise] = useState<Exercise | null>(null)
   const [currentPosition, setCurrentPosition] = useState<Position | null>(null)
   const [isReplayMode, setIsReplayMode] = useState<boolean>(false)
+  const [isPaused, setIsPaused] = useState<boolean>(false)
   const playbackControllerRef = useRef<PlaybackController | null>(null)
 
   const playExercise = async (exerciseToPlay: Exercise): Promise<void> => {
@@ -46,9 +49,11 @@ export function useExercise(
       await controller.promise
       setState('complete')
       setCurrentPosition(null)
+      setIsPaused(false)
     } catch (error) {
       setState('idle')
       setCurrentPosition(null)
+      setIsPaused(false)
     }
   }
 
@@ -76,6 +81,20 @@ export function useExercise(
     setState('idle')
     setCurrentPosition(null)
     setIsReplayMode(false)
+    setIsPaused(false)
+  }
+
+  const togglePause = (): void => {
+    if (state !== 'playing') return
+    if (!playbackControllerRef.current) return
+
+    if (isPaused) {
+      playbackControllerRef.current.resume()
+      setIsPaused(false)
+    } else {
+      playbackControllerRef.current.pause()
+      setIsPaused(true)
+    }
   }
 
   return {
@@ -83,9 +102,11 @@ export function useExercise(
     exercise,
     currentPosition,
     isReplayMode,
+    isPaused,
     start,
     replay,
     startNew,
     back,
+    togglePause,
   }
 }

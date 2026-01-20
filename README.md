@@ -12,7 +12,7 @@ Generate randomized Morse code exercises with customizable settings:
 - Multiple training sets including Koch Method progression
 - Prefix/suffix support for structured practice
 
-After completing an exercise, review your results with replay functionality:
+After completing an exercise, review your results with replay functionality.
 
 ### Glossary
 
@@ -22,9 +22,9 @@ Interactive reference for all Morse code characters:
 - Filterable by training sets
 - Flip cards to reveal patterns
 
-| Practice Configuration | Practice Review | Glossary |
-|:----------------------:|:--------------:|:--------:|
-| ![Practice Configuration](screenshots/01-practice-config.png) | ![Practice Review](screenshots/02-practice-review.png) | ![Glossary](screenshots/03-glossary.png) |
+| Practice | Glossary |
+|:-------:||:--------:|
+| ![Practice](screenshots/01-practice.png) | ![Glossary](screenshots/02-glossary.png) |
 
 ## Installation
 
