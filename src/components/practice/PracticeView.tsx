@@ -26,7 +26,7 @@ function PracticeView() {
   const { state, exercise, currentPosition, isReplayMode, isPaused, start, replay, startNew, togglePause } = useExercise(characters, settings)
 
   return (
-    <div className="flex gap-8">
+    <div className="flex gap-8" data-testid="practice-view" data-playback-state={state}>
       <div className="flex-[2] space-y-4">
         <div className="flex items-center justify-between">
           <span className="text-sm text-text-secondary">Show exercise during playback</span>

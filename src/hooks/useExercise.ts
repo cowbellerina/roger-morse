@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import { Exercise, ExerciseSettings, Position } from '../types'
 import { generateExercise } from '../lib/exercise'
 import { playSequence, PlaybackController, initializeAudioContext } from '../lib/audio'
@@ -96,6 +96,14 @@ export function useExercise(
       setIsPaused(true)
     }
   }
+
+  useEffect(() => {
+    return () => {
+      if (playbackControllerRef.current) {
+        playbackControllerRef.current.stop()
+      }
+    }
+  }, [])
 
   return {
     state,
