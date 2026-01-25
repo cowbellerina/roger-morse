@@ -54,10 +54,12 @@ describe('Navigation', () => {
   it('stops audio playback when navigating away from Practice tab', () => {
     cy.findByTestId('practice-start-button').click()
 
-    cy.wait(500)
+    cy.findByTestId('practice-view').should('have.attr', 'data-playback-state', 'playing')
 
     cy.findByTestId('tab-glossary').click()
 
     cy.findByTestId('glossary-grid').should('be.visible')
+
+    cy.findByTestId('practice-view').should('not.exist')
   })
 })
